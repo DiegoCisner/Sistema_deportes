@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Deportistas{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <h3>Deportistas</h3>
+    <a href="{% url 'deportistas_crear' %}" class="btn btn-dark btn-sm">Nuevo deportista</a>
+</div>
+
+<table id="tabla-deportistas" class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>País</th>
+            <th>Disciplina</th>
+            <th>Estatura</th>
+            <th>Peso</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for d in deportistas %}
+        <tr>
+            <td>{{ d.deportistaID }}</td>
+            <td>{{ d.nombre }}</td>
+            <td>{{ d.pais }}</td>
+            <td>{{ d.disciplina }}</td>
+            <td>{{ d.estatura_cm }} cm</td>
+            <td>{{ d.peso_kg }} kg</td>
+            <td>
+                <a href="{% url 'deportistas_editar' d.deportistaID %}" class="btn btn-primary btn-sm">
+                    Editar
+                </a>
+
+                <button class="btn btn-danger btn-sm btn-eliminar"
+                        data-url="{% url 'deportistas_eliminar' d.deportistaID %}">
+                    Eliminar
+                </button>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+$(document).ready(function () {
+
+    $('#tabla-deportistas').DataTable({
+        language: { url: "https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json" }
+    });
+
+    $('.btn-eliminar').on('click', function () {
+        let url = $(this).data('url');
+
+        Swal.fire({
+            title: "¿Eliminar deportista?",
+            text: "Esta acción no se puede deshacer.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Sí, eliminar",
+            cancelButtonText: "Cancelar"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = url;
+            }
+        });
+    });
+
+});
+</script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Nueva Disciplina{% endblock %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-body">
+        <h4 class="mb-3">Nueva Disciplina</h4>
+
+        <form method="POST" id="formDisciplina">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label>Nombre de la disciplina</label>
+                <input type="text" name="nombredisciplina" class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a href="{% url 'disciplinas_listar' %}" class="btn btn-secondary">Cancelar</a>
+
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+$(document).ready(function() {
+
+    $("#formDisciplina").validate({
+        rules: {
+            nombredisciplina: { required: true }
+        },
+        messages: {
+            nombredisciplina: "Por favor ingrese la disciplina."
+        },
+        errorClass: "text-danger",
+        errorElement: "small",
+
+        errorPlacement: function(error, element) {
+            error.insertAfter(element);
+        },
+
+        submitHandler: function(form) {
+            form.submit();
+        }
+    });
+
+});
+</script>
+{% endblock %}

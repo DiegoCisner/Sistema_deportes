@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Formulario Deportista{% endblock %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-body">
+        <h4 class="mb-3">{{ titulo }}</h4>
+
+        <form method="POST" id="formDeportista">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Nombre</label>
+                    <input type="text" name="nombre" class="form-control" value="{{ deportista.nombre }}">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>País</label>
+                    <input type="text" name="pais" class="form-control" value="{{ deportista.pais }}">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Disciplina</label>
+                    <input type="text" name="disciplina" class="form-control" value="{{ deportista.disciplina }}">
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label>Estatura (cm)</label>
+                    <input type="number" name="estatura_cm" class="form-control" value="{{ deportista.estatura_cm }}">
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label>Peso (kg)</label>
+                    <input type="number" name="peso_kg" class="form-control" value="{{ deportista.peso_kg }}">
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Fecha nacimiento</label>
+                    <input type="date" name="fechaNacimiento" class="form-control"
+                        value="{{ deportista.fechaNacimiento|date:'Y-m-d' }}">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a href="{% url 'deportistas_listar' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+$(document).ready(function() {
+
+    $("#formDeportista").validate({
+        rules: {
+            nombre: { required: true },
+            pais: { required: true },
+            disciplina: { required: true },
+            estatura_cm: { required: true, number: true },
+            peso_kg: { required: true, number: true },
+            fechaNacimiento: { required: true }
+        },
+        messages: {
+            nombre: "Por favor, ingrese el nombre.",
+            pais: "Por favor, ingrese el país.",
+            disciplina: "Por favor, ingrese la disciplina.",
+            estatura_cm: "Ingrese la estatura (solo números).",
+            peso_kg: "Ingrese el peso (solo números).",
+            fechaNacimiento: "Seleccione la fecha de nacimiento."
+        },
+
+        errorClass: "text-danger",
+        errorElement: "small",
+
+         
+        errorPlacement: function(error, element) {
+            error.insertAfter(element);
+        },
+
+        // envía solo cuando no hay errores
+        submitHandler: function(form) {
+            form.submit();
+        }
+    });
+
+});
+</script>
+{% endblock %}
